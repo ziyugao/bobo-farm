@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bobo's Farm Trip - April 26th</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bobo's Farm Trip</h1>
+            <p class="date">Sunday, April 26th</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="register">Register</button>
+            <button class="tab" data-tab="find-group">Find My Group</button>
+            <button class="tab" data-tab="dashboard">Dashboard</button>
+            <button class="tab" data-tab="admin">Admin</button>
+        </nav>
+
+        <!-- Registration Form -->
+        <section id="register" class="tab-content active">
+            <h2>Sign Up for the Trip</h2>
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+                </div>
+
+                <div class="form-group">
+                    <label for="pickup">Pickup Location (NYC area) *</label>
+                    <input type="text" id="pickup" name="pickup" required placeholder="e.g., Union Square, Flushing">
+                </div>
+
+                <div class="form-group">
+                    <label>Can you drive? *</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="canDrive" value="no" checked>
+                            No
+                        </label>
+                        <label>
+                            <input type="radio" name="canDrive" value="yes">
+                            Yes
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="seats-group" style="display: none;">
+                    <label for="seats">How many seats available? (excluding driver)</label>
+                    <input type="number" id="seats" name="seats" min="1" max="7" value="4">
+                </div>
+
+                <div class="form-group">
+                    <label>Stay Duration *</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="duration" value="1-day" checked>
+                            1 Day (Bobo's Farm only)
+                        </label>
+                        <label>
+                            <input type="radio" name="duration" value="2-day">
+                            2 Days (staying upstate)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="accommodation-group" style="display: none;">
+                    <label>Accommodation Preference *</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="accommodation" value="camping">
+                            Camping
+                        </label>
+                        <label>
+                            <input type="radio" name="accommodation" value="airbnb">
+                            Airbnb
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+
+            <div id="registration-success" class="success-message" style="display: none;">
+                <h3>Registration Successful!</h3>
+                <p>You've been registered for the trip. Check the "Find My Group" tab to see your car assignment once groups are formed.</p>
+            </div>
+        </section>
+
+        <!-- Find My Group -->
+        <section id="find-group" class="tab-content">
+            <h2>Find My Group</h2>
+            <div class="search-box">
+                <input type="text" id="search-name" placeholder="Enter your name to find your group">
+                <button class="btn btn-primary" id="search-btn">Search</button>
+            </div>
+
+            <div id="search-results"></div>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="tab-content">
+            <h2>Trip Dashboard</h2>
+
+            <div class="stats-grid" id="stats-grid">
+                <!-- Stats will be populated by JS -->
+            </div>
+
+            <h3>Groups Overview</h3>
+            <div id="groups-overview">
+                <!-- Groups will be populated by JS -->
+            </div>
+
+            <h3>Car Assignments</h3>
+            <div id="car-assignments">
+                <!-- Car assignments will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Admin -->
+        <section id="admin" class="tab-content">
+            <h2>Admin Tools</h2>
+
+            <div class="admin-section">
+                <h3>Run Grouping Algorithm</h3>
+                <p>Assign people to cars based on preferences and driver availability.</p>
+                <button class="btn btn-primary" id="run-grouping">Assign Cars</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>Export Data</h3>
+                <p>Download all registration data as JSON file.</p>
+                <button class="btn" id="export-btn">Export to JSON</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>Import Data</h3>
+                <p>Import registration data from JSON file.</p>
+                <input type="file" id="import-file" accept=".json">
+                <button class="btn" id="import-btn">Import from JSON</button>
+            </div>
+
+            <div class="admin-section danger">
+                <h3>Clear All Data</h3>
+                <p>Warning: This will delete all registrations!</p>
+                <button class="btn btn-danger" id="clear-btn">Clear All Data</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>All Registrations</h3>
+                <div id="all-registrations">
+                    <!-- All registrations will be listed here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
